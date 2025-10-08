@@ -1,0 +1,16 @@
+[Unit]
+Description=Trading Day Task Executor
+ConditionPathExists=/opt/fincron/bin/is_trading_day.py
+
+[Service]
+Type=oneshot
+User=fincron
+WorkingDirectory=/opt/fincron
+Environment=PYTHONPATH=/opt/fincron
+ExecStart=/opt/fincron/bin/is_trading_day.py
+ExecStartPost=/opt/fincron/bin/execute_trading_tasks.sh
+StandardOutput=journal
+StandardError=journal
+
+# Only run if trading day check succeeds
+SuccessExitStatus=0

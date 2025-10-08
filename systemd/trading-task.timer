@@ -1,0 +1,16 @@
+[Unit]
+Description=Trading Task Timer
+Requires=trading-task.service
+
+[Timer]
+# Run every weekday at 9:30 AM
+OnCalendar=Mon..Fri *-*-* 09:30:00
+# Check again at 4:00 PM for closing tasks
+OnCalendar=Mon..Fri *-*-* 16:00:00
+# Random delay to prevent overload (0-300 seconds)
+RandomizedDelaySec=300
+# Persist missed jobs after system reboot
+Persistent=true
+
+[Install]
+WantedBy=timers.target
